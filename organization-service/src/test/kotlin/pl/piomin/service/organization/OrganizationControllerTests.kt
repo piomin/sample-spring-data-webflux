@@ -21,7 +21,7 @@ import org.springframework.http.MediaType
 import org.springframework.test.context.DynamicPropertyRegistry
 import org.springframework.test.context.DynamicPropertySource
 import org.springframework.test.web.reactive.server.WebTestClient
-import org.testcontainers.containers.PostgreSQLContainer
+import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.junit.jupiter.Container
 import org.testcontainers.junit.jupiter.Testcontainers
 import pl.piomin.service.organization.model.Employee
@@ -48,7 +48,7 @@ public class OrganizationControllerTests {
 
         @Container
         @ServiceConnection
-        val container = PostgreSQLContainer<Nothing>("postgres:14").apply {
+        val container = PostgreSQLContainer("postgres:14").apply {
             withDatabaseName("spring")
             withUsername("spring")
             withPassword("spring123")

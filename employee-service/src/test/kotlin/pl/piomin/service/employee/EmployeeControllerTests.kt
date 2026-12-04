@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Import
 import org.springframework.http.MediaType
 import org.springframework.test.web.reactive.server.WebTestClient
-import org.testcontainers.containers.PostgreSQLContainer
+import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.junit.jupiter.Container
 import org.testcontainers.junit.jupiter.Testcontainers
 import pl.piomin.service.employee.model.Employee
@@ -39,7 +39,7 @@ public class EmployeeControllerTests {
 
         @Container
         @ServiceConnection
-        val container = PostgreSQLContainer<Nothing>("postgres:14").apply {
+        val container = PostgreSQLContainer("postgres:14").apply {
             withDatabaseName("spring")
             withUsername("spring")
             withPassword("spring123")
